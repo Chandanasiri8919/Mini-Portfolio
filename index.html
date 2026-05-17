@@ -1,49 +1,59 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>My Portfolio</title>
+    <title>Animated Portfolio</title>
 
     <style>
 
-        body{
+        *{
             margin:0;
             padding:0;
-            font-family: Arial, sans-serif;
-            background: linear-gradient(to right, #dbeafe, #f0f9ff);
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:Arial, sans-serif;
+            background:linear-gradient(135deg,#dbeafe,#eff6ff);
+            overflow-x:hidden;
         }
 
         .container{
-            width:80%;
-            max-width:700px;
+            width:85%;
+            max-width:750px;
             margin:50px auto;
             background:white;
-            padding:30px;
+            padding:35px;
             border-radius:20px;
-            box-shadow:0px 4px 15px rgba(0,0,0,0.2);
+            box-shadow:0 5px 20px rgba(0,0,0,0.2);
             text-align:center;
+
+            animation:fadeIn 2s ease;
         }
 
         .profile-img{
-            width:140px;
-            height:140px;
+            width:150px;
+            height:150px;
             border-radius:50%;
-            border:4px solid #2563eb;
-            object-fit:cover;
+            border:5px solid #2563eb;
+
+            animation:float 3s ease-in-out infinite;
         }
 
         h1{
             color:#1e3a8a;
             margin-top:15px;
-        }
-
-        h2{
-            color:#2563eb;
-            margin-top:25px;
+            animation:slideDown 1.5s ease;
         }
 
         p{
             color:#444;
             font-size:18px;
+            margin-top:10px;
+        }
+
+        h2{
+            color:#2563eb;
+            margin-top:25px;
         }
 
         ul{
@@ -53,26 +63,76 @@
 
         ul li{
             background:#eff6ff;
-            margin:10px;
-            padding:12px;
-            border-radius:10px;
+            margin:12px;
+            padding:14px;
+            border-radius:12px;
             font-weight:bold;
             color:#1e40af;
+
+            transition:0.4s;
+        }
+
+        ul li:hover{
+            transform:scale(1.05);
+            background:#dbeafe;
         }
 
         .btn{
             display:inline-block;
-            margin-top:20px;
-            padding:12px 25px;
+            margin-top:25px;
+            padding:14px 28px;
             background:#2563eb;
             color:white;
             text-decoration:none;
-            border-radius:10px;
+            border-radius:12px;
             font-weight:bold;
+
+            transition:0.4s;
         }
 
         .btn:hover{
             background:#1d4ed8;
+            transform:scale(1.1);
+        }
+
+        /* Animations */
+
+        @keyframes fadeIn{
+            from{
+                opacity:0;
+                transform:translateY(30px);
+            }
+
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        @keyframes float{
+            0%{
+                transform:translateY(0px);
+            }
+
+            50%{
+                transform:translateY(-10px);
+            }
+
+            100%{
+                transform:translateY(0px);
+            }
+        }
+
+        @keyframes slideDown{
+            from{
+                opacity:0;
+                transform:translateY(-30px);
+            }
+
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
         }
 
     </style>
@@ -87,7 +147,8 @@
 
         <h1>Siri Chandana</h1>
 
-        <p>B.Tech CSE Student</p>
+        <p>B.Tech CSE Student 👩‍💻</p>
+
         <p>Learning Web Development & Java 🚀</p>
 
         <h2>Skills</h2>
@@ -101,11 +162,11 @@
 
         <h2>Goal</h2>
 
-        <p>To become a Software Developer.</p>
+        <p>To become a Software Developer 💻</p>
 
         <a href="#" class="btn">Contact Me</a>
 
     </div>
 
 </body>
-</html
+</html>
